@@ -4,6 +4,6 @@
 
 2. Explain how to create a hamburger menu for mobile navigation using HTML, CSS and JavaScript.
 
-3. Help me implement a sticky navbar that remains visible while scrolling and troubleshoot positioning issues.
+3. Help me implement a sticky navbar that remains visible while scrolling.
 
 4. Help me adjust the mobile layout, spacing and alignment of website sections using CSS.
