@@ -1,25 +1,47 @@
 body{
     margin:0;
+    padding: 0;
+    width:100%;
     background-color: antiquewhite;
     font-family: Calibri, sans-serif;
+    box-sizing: border-box;
+    padding-top: 65px;
+}
+
+html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 .navbar{
-    background-color:#3E2723;
-    position: sticky;
-    top: 0;
+    position: fixed;
+    top:0;
     width: 100%;
     z-index: 1000;
+    background-color:#3E2723;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter:blur(15px);
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    
 }
 .navdiv {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width:100%;
+    min-height: 65px;
+    position:relative;
 }
 .logo a{
     color: white;
     font-size: 35px;
     font-weight: 600;
     text-decoration:none ;
+    margin:10px 0px 0px 30px;
 }
 li {
     list-style: none;
@@ -33,13 +55,47 @@ li a{
     color:white;
     text-decoration: none;
 }
+.navbar ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.navbar ul li {
+    list-style: none;
+}
 .navbar ul li a:hover {
     color: #D6A84F;
+}
+#themeToggle {
+    background-color: #3E2723;
+    color: white;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid white;
+}
+.menu {
+    display: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.menu-line {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 5px 0;
+    border-radius: 2px;
 }
 .hero{
     background-color: antiquewhite;
     width: 100%;
-    padding: 20px 30px 40px;
+    padding: 40px 20px 60px;
 }
 .hero-content{
     margin: auto;
@@ -47,6 +103,7 @@ li a{
     flex-direction: column;
     align-items:center;
     text-align: center;
+    margin-top: 20px;
 }
 .hero-content h1{
     font-size: 40px;
@@ -55,6 +112,8 @@ li a{
     padding-left: 20px;
     padding-right: 20px;
     text-align: center;
+    margin-top:0;
+    margin-bottom: 45px;
 
 }
 .hero-content p{
@@ -65,43 +124,14 @@ li a{
 .cta-button{
     background-color: black;
     color:white;
-    font-size: 18px;
-    font-weight: bold;
-    border-radius:6px;
-    display:inline-block;
-    padding: 10px 20px;
-    width: 0 auto;
     text-decoration: none;
+    display: inline-block;
+    padding:12px 25px;
+    border-radius: 5px;
 }
 .cta-button:hover{
     background-color:green;
     transform: translateY(-3px);
-}
-@media(max-width:600px){
-    .navdiv{
-        flex-direction: column;
-        gap:15px;
-    }
-    .logo a{
-        font-size: 28px;
-    }
-    .navbar ul{
-        flex-wrap:wrap;
-        justify-content: center;
-        gap:15px;
-    }
-    .navbar li a{
-        font-size: 16px;
-    }
-    .hero{
-        padding:55px 15px;
-    }
-    .hero-content h1{
-        font-size: 30px;
-    }
-    .hero-content p{
-        font-size: 18px;
-    }
 }
 .about{
     padding:50px 30px;
@@ -170,15 +200,10 @@ li a{
     transform: translateY(-10px);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
 }
-@media (max-width: 768px) {
-    .service-container {
-        grid-template-columns: 1fr;
-    }
-}
+
 .contact {
-    padding:20px 30px 50px;
+    padding:30px 30px 10px;
     text-align: center;
-    margin-top: 0px;
     margin-bottom: 0px;
 }
 
@@ -196,6 +221,7 @@ li a{
     color: #795548;
     font-size: 18px;
     line-height: 1.6;
+    margin-top: 10px 0;
 }
 
 .contact a {
@@ -211,8 +237,11 @@ li a{
     background-color: #3E2723;
     color: antiquewhite;
     text-align: center;
-    padding: 20px 30px 50px;
+    padding: 40px 30px ;
     margin-top: 0px;
+    width:100%;
+    margin:0;
+    box-sizing: border-box;
 }
 
 .footer h2 {
@@ -249,24 +278,15 @@ li a{
     padding-top: 15px;
     margin-top: 20px;
 }
-
 body {
     background-color: #FAEBD7;
     color: #3E2723;
     transition: 0.3s ease;
 }
-
-
 body.dark-mode {
     background-color: #212121;
     color: #FAEBD7;
 }
-
-
-body.dark-mode .navbar {
-    background-color: #111111;
-}
-
 body.dark-mode .hero {
     background-color: #212121;
 }
@@ -281,17 +301,84 @@ body.dark-mode .service-card {
     background-color: #424242;
     color: white;
 }
-#themeToggle {
-    padding: 8px 15px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
+@media screen and  (max-width: 736px) {
+    .navdiv{
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content:space-between;
+        
+    }
+    .logo a{
+        font-size: 28px;
+        align-self: flex-start;
+        margin:10px 0px 0px 30px;
+    }
+    .menu{
+        display: block;
+    }
+    .navbar ul{
+        display: none;
+        flex-direction:column;
+        justify-content: space-between;
+        gap:15px;
+    }
+    .navbar li a{
+        font-size: 16px;
+        top:100%;
+        right:0%;
+    }
+    #navMenu.active{
+        display:flex;
+    }
+    #navMenu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+    }
+    .menu-link{
+        display:block;
+    }
+    .hero{
+        padding:55px 15px;
+    }
+    .hero-content h1{
+        font-size: 30px;
+    }
+    .hero-content p{
+        font-size: 18px;
+        padding:0 15px;
+    }
+    .cta-button{
+        font-family: 16px;
+        padding:10px 20px;
+    }
+    .about{
+        padding:35px 20px;
+    }
+    .container{
+        display:grid;
+        grid-template-columns: 1fr;
+        gap:20px;
+        max-width: 100%;
+        padding: 10px;
+    }
+    .service-card{
+        width:100%;
+        min-width: 0px;
+        padding: 25px 15px;
+        box-sizing: border-box;
+    }
+    .contact{
+        padding:35px 20px;
+    }
+    .footer{
+        padding:40px 40px;
+    }
+    .footer-links{
+        flex-wrap: wrap;
+        justify-content: center;
+        gap:15px;
+    }
 }
-.navbar {
-    background: rgba(62, 39, 35, 0.75);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.7);
-}
+
 
